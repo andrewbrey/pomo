@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Pomo
+Comment=Pomodoro technique timer for the COSMIC desktop panel
+Type=Application
+Icon=com.github.andrewbrey.Pomo
+Exec=pomo
+Terminal=false
+NoDisplay=true
+Categories=COSMIC;
+Keywords=COSMIC;
+X-CosmicApplet=true

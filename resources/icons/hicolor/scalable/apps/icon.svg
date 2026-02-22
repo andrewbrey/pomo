@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#505860" />
+      <stop offset="100%" stop-color="#363C44" />
+    </linearGradient>
+    <clipPath id="glass">
+      <path d="M 40 25 L 88 25 L 88 38 L 67 63 L 88 88 L 88 103 L 40 103 L 40 88 L 61 63 L 40 38 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Circular background with subtle border -->
+  <circle cx="64" cy="64" r="58" fill="url(#bg)" stroke="#6A727A" stroke-width="1.5" />
+
+  <!-- Top endcap -->
+  <rect x="35" y="19" width="58" height="7" rx="3.5" fill="#E0E0E0" />
+
+  <!-- Bottom endcap -->
+  <rect x="35" y="102" width="58" height="7" rx="3.5" fill="#E0E0E0" />
+
+  <!-- Glass body fill -->
+  <path d="M 40 25 L 88 25 L 88 38 L 67 63 L 88 88 L 88 103 L 40 103 L 40 88 L 61 63 L 40 38 Z"
+    fill="rgba(255,255,255,0.08)" />
+
+  <!-- Sand clipped to glass -->
+  <g clip-path="url(#glass)">
+    <!-- Upper sand -->
+    <path d="M 50 40 L 78 40 L 66 55 L 62 55 Z" fill="#A0A4A8" />
+
+    <!-- Lower sand -->
+    <path d="M 40 103 L 88 103 L 88 82 L 67 66 L 61 66 L 40 82 Z" fill="#B0B4B8" />
+  </g>
+
+  <!-- Falling sand stream -->
+  <rect x="62" y="55" width="4" height="11" rx="2" fill="#A0A4A8" opacity="0.85" />
+
+  <!-- Glass body outline -->
+  <path d="M 40 25 L 88 25 L 88 38 L 67 63 L 88 88 L 88 103 L 40 103 L 40 88 L 61 63 L 40 38 Z" fill="none"
+    stroke="#D0D4D8" stroke-width="2.5" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.github.andrewbrey.Pomo</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <project_group>COSMIC</project_group>
+  <developer_name>Andrew Brey</developer_name>
+  <update_contact>34140052+andrewbrey@users.noreply.github.com</update_contact>
+  <name>Pomo</name>
+  <url type="homepage">https://github.com/andrewbrey/pomo</url>
+  <url type="bugtracker">https://github.com/andrewbrey/pomo/issues</url>
+  <url type="contribute">https://github.com/andrewbrey/pomo</url>
+  <content_rating type="oars-1.1" />
+  <branding>
+    <color type="primary" scheme_preference="light">#fffffe</color>
+    <color type="primary" scheme_preference="dark">#2b2b2b</color>
+  </branding>
+  <summary>Pomodoro technique timer for the COSMIC desktop panel</summary>
+  <description>
+    <p>A pomodoro technique timer that lives in the COSMIC desktop panel. Helps you stay focused by alternating between work sessions and breaks with configurable durations and audio notifications.</p>
+  </description>
+  <icon type="stock">com.github.andrewbrey.Pomo</icon>
+  <launchable type="desktop-id">com.github.andrewbrey.Pomo.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/andrewbrey/pomo/main/resources/screenshots/default.png</image>
+      <caption>The Pomo applet in the COSMIC panel with the timer popup open.</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/andrewbrey/pomo/main/resources/screenshots/active.png</image>
+      <caption>The Pomo applet with an active timer session.</caption>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <id>com.system76.CosmicApplet</id>
+    <binaries>
+      <binary>pomo</binary>
+    </binaries>
+  </provides>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+  <keywords>
+    <keyword>COSMIC</keyword>
+    <keyword>pomodoro</keyword>
+    <keyword>timer</keyword>
+  </keywords>
+  <releases>
+    <release version="0.1.0" date="2025-12-01">
+      <description>
+        <p>Initial release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

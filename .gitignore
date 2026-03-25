@@ -1,4 +1,10 @@
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+.claude/hooks/*
+!.claude/hooks/block-cli-file-ops.sh
+!.claude/hooks/enforce-cargo-workspace.sh
+!.claude/hooks/enforce-git-rules.sh
 .deleteme/
 .tmp/
 .cargo/*

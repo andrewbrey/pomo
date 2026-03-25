@@ -76,12 +76,13 @@ pub(crate) fn play_sound(event: SoundEvent, config: &Config) {
 
     if let Some(path) = resolve_user_sound(event)
         && let Ok(file) = std::fs::File::open(&path)
-            && let Ok(source) = rodio::Decoder::try_from(file) {
-                let player = rodio::Player::connect_new(handle.mixer());
-                player.append(source.amplify(volume));
-                player.sleep_until_end();
-                return;
-            }
+        && let Ok(source) = rodio::Decoder::try_from(file)
+    {
+        let player = rodio::Player::connect_new(handle.mixer());
+        player.append(source.amplify(volume));
+        player.sleep_until_end();
+        return;
+    }
 
     let source = SineWave::new(event.fallback_freq())
         .take_duration(event.fallback_duration())

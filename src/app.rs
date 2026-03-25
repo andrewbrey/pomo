@@ -5,11 +5,11 @@ use crate::fl;
 use crate::sound::SoundEvent;
 use cosmic::cosmic_config;
 use cosmic::cosmic_config::CosmicConfigEntry;
-use cosmic::iced::futures::SinkExt;
-use cosmic::iced::window::Id;
 use cosmic::iced::Length;
 use cosmic::iced::Limits;
 use cosmic::iced::Subscription;
+use cosmic::iced::futures::SinkExt;
+use cosmic::iced::window::Id;
 use cosmic::iced_winit::commands::popup::destroy_popup;
 use cosmic::iced_winit::commands::popup::get_popup;
 use cosmic::prelude::*;
@@ -49,6 +49,7 @@ pub(crate) enum ConfigField {
     SoundPause(bool),
     SoundResume(bool),
     SoundVolume(u8),
+    AutoStartWork(bool),
 }
 
 pub struct AppModel {
@@ -228,6 +229,15 @@ impl AppModel {
                 ),
             ));
 
+        let behavior_section = widget::settings::section()
+            .title(fl!("behavior-settings"))
+            .add(
+                widget::settings::item::builder(fl!("auto-start-work"))
+                    .toggler(self.config.auto_start_work, |v| {
+                        Message::SetConfig(F::AutoStartWork(v))
+                    }),
+            );
+
         let volume_control = widget::row::with_capacity(2)
             .push(
                 widget::slider(5u8..=100, self.config.sound_volume, |v| {
@@ -298,6 +308,7 @@ impl AppModel {
         let sections = widget::settings::view_column(vec![
             timing_section.into(),
             reset_timing_btn.into(),
+            behavior_section.into(),
             sound_section.into(),
             sound_buttons_row.into(),
         ]);
@@ -467,10 +478,11 @@ impl cosmic::Application for AppModel {
     }
 
     fn subscription(&self) -> Subscription<Self::Message> {
-        let mut subs = vec![self
-            .core()
-            .watch_config::<Config>(Self::APP_ID)
-            .map(|update| Message::UpdateConfig(update.config))];
+        let mut subs = vec![
+            self.core()
+                .watch_config::<Config>(Self::APP_ID)
+                .map(|update| Message::UpdateConfig(update.config)),
+        ];
 
         subs.push(Subscription::run_with_id(
             "pomo-tick",
@@ -513,7 +525,7 @@ impl cosmic::Application for AppModel {
                         .min_height(200.0)
                         .max_height(1080.0);
                     get_popup(popup_settings)
-                }
+                };
             }
 
             Message::PopupClosed(id) => {
@@ -566,11 +578,13 @@ impl cosmic::Application for AppModel {
                     let _ = self
                         .config
                         .set_sessions_before_long_break(h, defaults.sessions_before_long_break);
+                    let _ = self.config.set_auto_start_work(h, defaults.auto_start_work);
                 } else {
                     self.config.work_duration_secs = defaults.work_duration_secs;
                     self.config.short_break_secs = defaults.short_break_secs;
                     self.config.long_break_secs = defaults.long_break_secs;
                     self.config.sessions_before_long_break = defaults.sessions_before_long_break;
+                    self.config.auto_start_work = defaults.auto_start_work;
                 }
                 self.running = false;
                 self.phase = Phase::Work;
@@ -710,6 +724,13 @@ impl cosmic::Application for AppModel {
                             self.config.sound_volume = v;
                         }
                     }
+                    F::AutoStartWork(v) => {
+                        if let Some(h) = &self.config_handle {
+                            let _ = self.config.set_auto_start_work(h, v);
+                        } else {
+                            self.config.auto_start_work = v;
+                        }
+                    }
                 }
                 if resets_timer {
                     self.running = false;
@@ -757,7 +778,9 @@ impl cosmic::Application for AppModel {
                             let notification_body = fl!("break-complete");
                             self.phase = Phase::Work;
                             self.remaining_secs = self.phase_duration();
-                            // Don't auto-start work — wait for manual start
+                            if self.config.auto_start_work {
+                                self.running = true;
+                            }
 
                             return self.send_notification(
                                 &notification_body,

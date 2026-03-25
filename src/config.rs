@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
-use cosmic::cosmic_config::cosmic_config_derive::CosmicConfigEntry;
 use cosmic::cosmic_config::CosmicConfigEntry;
+use cosmic::cosmic_config::cosmic_config_derive::CosmicConfigEntry;
 use cosmic::cosmic_config::{self};
 
 #[derive(Debug, Clone, CosmicConfigEntry, Eq, PartialEq)]
@@ -18,6 +18,7 @@ pub struct Config {
     pub sound_pause: bool,
     pub sound_resume: bool,
     pub sound_volume: u8,
+    pub auto_start_work: bool,
 }
 
 impl Default for Config {
@@ -34,6 +35,7 @@ impl Default for Config {
             sound_pause: true,
             sound_resume: true,
             sound_volume: 100,
+            auto_start_work: false,
         }
     }
 }
